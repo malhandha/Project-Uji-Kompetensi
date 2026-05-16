@@ -132,7 +132,118 @@
     </div>
 
     <!-- MODAL CREATE, SHOW, EDIT (sama seperti sebelumnya) -->
-    {{-- ... --}}
+    <!-- CREATE MODAL -->
+<div id="createModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-8 relative">
+        <button onclick="closeCreateModal()" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-red-500">&times;</button>
+        <h2 class="text-2xl font-bold mb-6">Tambah Pegawai</h2>
+        <form action="{{ route('pegawai.store') }}" method="POST" class="space-y-5">
+            @csrf
+            <div>
+                <label class="block mb-2 font-medium">Nama Pegawai</label>
+                <input type="text" name="name" required class="w-full border border-gray-300 rounded-xl px-4 py-3">
+            </div>
+            <div>
+                <label class="block mb-2 font-medium">Tanggal Lahir</label>
+                <input type="date" name="tanggal_lahir" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+            </div>
+            <div>
+                <label class="block mb-2 font-medium">Pendidikan</label>
+                <select name="pendidikan" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+                    <option value="SD">SD</option>
+                    <option value="SMP">SMP</option>
+                    <option value="SMA">SMA</option>
+                    <option value="D3">D3</option>
+                    <option value="S1">S1</option>
+                    <option value="S2">S2</option>
+                </select>
+            </div>
+            <div>
+                <label class="block mb-2 font-medium">Jenis Kelamin</label>
+                <div class="flex gap-5">
+                    <label class="flex items-center gap-2">
+                        <input type="radio" name="kelamin" value="Laki-laki"> Laki-laki
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="radio" name="kelamin" value="Perempuan"> Perempuan
+                    </label>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" onclick="closeCreateModal()" class="px-5 py-3 rounded-xl bg-gray-300 hover:bg-gray-400">Batal</button>
+                <button type="submit" class="px-5 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-700">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- SHOW MODAL -->
+<div id="showModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-8 relative">
+        <button onclick="closeShowModal()" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-red-500">&times;</button>
+        <h2 class="text-2xl font-bold mb-6">Detail Pegawai</h2>
+        <div class="space-y-5">
+            <div>
+                <p class="text-sm text-gray-500">Nama</p>
+                <h3 id="show_name" class="text-lg font-semibold text-gray-800"></h3>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Usia</p>
+                <h3 id="show_usia" class="text-lg font-semibold text-gray-800"></h3>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Pendidikan</p>
+                <h3 id="show_pendidikan" class="text-lg font-semibold text-gray-800"></h3>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Jenis Kelamin</p>
+                <h3 id="show_kelamin" class="text-lg font-semibold text-gray-800"></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-8 relative">
+        <button onclick="closeEditModal()" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-red-500">&times;</button>
+        <h2 class="text-2xl font-bold mb-6">Edit Pegawai</h2>
+        <form id="editForm" method="POST" class="space-y-5">
+            @csrf
+            @method('PUT')
+            <div>
+                <label class="block mb-2 font-medium">Nama Pegawai</label>
+                <input type="text" id="edit_name" name="name" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+            </div>
+            <div>
+                <label class="block mb-2 font-medium">Tanggal Lahir</label>
+                <input type="date" id="edit_tanggal_lahir" name="tanggal_lahir" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+            </div>
+            <div>
+                <label class="block mb-2 font-medium">Pendidikan</label>
+                <select id="edit_pendidikan" name="pendidikan" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+                    <option value="SD">SD</option>
+                    <option value="SMP">SMP</option>
+                    <option value="SMA">SMA</option>
+                    <option value="D3">D3</option>
+                    <option value="S1">S1</option>
+                    <option value="S2">S2</option>
+                </select>
+            </div>
+            <div>
+                <label class="block mb-2 font-medium">Jenis Kelamin</label>
+                <select id="edit_kelamin" name="kelamin" class="w-full border border-gray-300 rounded-xl px-4 py-3">
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" onclick="closeEditModal()" class="px-5 py-3 rounded-xl bg-gray-300 hover:bg-gray-400">Batal</button>
+                <button type="submit" class="px-5 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-700">Update</button>
+            </div>
+        </form>
+    </div>
+</div>
 
     @if(session('success'))
     <script>
